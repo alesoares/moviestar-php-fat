@@ -50,4 +50,4 @@ O projeto vai além de um CRUD tradicional ao implementar regras reais de negóc
 
 Desenvolvedor Back-end & Full Stack com foco em **Java (Spring Boot)**, **PHP**, **APIs REST**, **Bancos de Dados Relacionais** e **Arquitetura Multi-Tenant**. Aberto a oportunidades profissionais, consultorias e desenvolvimento de sistemas sob medida.
 
-* **GitHub:** [https://github.com](https://github.com/alesoares/moviestar-php-fat.git)
+* **GitHub:** [https://github.com](https://github.com/alesoares?tab=repositories)
