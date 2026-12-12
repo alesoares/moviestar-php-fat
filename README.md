@@ -27,6 +27,19 @@ O projeto vai além de um CRUD tradicional ao implementar regras reais de negóc
 
 ---
 
+## 📸 Preview da Aplicação
+
+### Catálogo de Filmes (Vitrine Pública)
+![Catálogo de Filmes](screenshots/catalogo.png)
+
+### Painel "Meus Filmes" (Gestão Pessoal e Status)
+![Painel Meus Filmes](screenshots/dashboard.png)
+
+### Inclusão de Filmes (Formulário Responsivo)
+![Formulário de Inclusão](screenshots/cadastro.png)
+
+---
+
 ## ⚙️ Como Executar Localmente com Docker
 
 1. Clone este repositório:
