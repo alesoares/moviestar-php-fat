@@ -1,4 +1,21 @@
-/* Reset e Geral */
+/* =========================================================
+   1. RESET, VARIÁVEIS E BASE GERAL
+========================================================= */
+:root {
+  --bg-body: #000000;
+  --bg-surface: #121212;
+  --bg-surface-hover: #1A1A1A;
+  --border-color: #262626;
+  --accent-gold: #F5C518;
+  --accent-gold-hover: #D4A810;
+  --text-main: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --status-green: #198754;
+  --status-red: #DC3545;
+  --status-blue: #0D6EFD;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,19 +26,24 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #000;
-  color: #FFF;
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Navbar */
+/* =========================================================
+   2. NAVBAR E DROPDOWN DO USUÁRIO
+========================================================= */
 #main-navbar {
-  background-color: #121212;
-  padding: 15px 30px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 24px;
 }
 
 #main-navbar .container {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -36,9 +58,10 @@ body {
 }
 
 #moviestar-title {
-  color: #FFF;
-  font-weight: bold;
-  font-size: 24px;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.5px;
 }
 
 #moviestar-title::before {
@@ -51,27 +74,28 @@ body {
 }
 
 #search-form {
-  background-color: #FFF;
-  border-radius: 5px;
-  padding: 4px 10px;
+  background-color: #FFFFFF;
+  border-radius: 6px;
+  padding: 4px 12px;
   display: flex;
   flex: 1;
-  max-width: 500px;
+  max-width: 480px;
 }
 
 #search-form .form-control {
   border: none;
   outline: none;
   width: 100%;
-  font-size: 15px;
-  padding: 6px;
+  font-size: 14px;
+  color: #111;
+  padding: 6px 4px;
 }
 
 #search-form button {
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 #search-form button::after {
@@ -80,28 +104,31 @@ body {
 
 .navbar-nav {
   list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
 
 #navbar .nav-link {
-  color: #FFF;
+  color: var(--text-main);
   text-decoration: none;
-  font-weight: bold;
-  transition: .3s;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .2s;
 }
 
 #navbar .nav-link:hover {
-  color: #F5C518;
+  color: var(--accent-gold);
 }
 
-/* Dropdown do Usuário no Navbar */
 .dropdown-user {
   position: relative;
   cursor: pointer;
 }
 
 .dropdown-user .bold {
-  color: #F5C518 !important;
-  font-weight: bold;
+  color: var(--accent-gold) !important;
+  font-weight: 700;
 }
 
 .dropdown-menu-user {
@@ -109,13 +136,14 @@ body {
   position: absolute;
   right: 0;
   top: 100%;
-  background-color: #121212;
-  border: 1px solid #333;
-  border-radius: 5px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
   list-style: none;
-  min-width: 150px;
-  padding: 8px 0;
+  min-width: 160px;
+  padding: 6px 0;
   z-index: 1000;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
 }
 
 .dropdown-user:hover .dropdown-menu-user {
@@ -124,44 +152,76 @@ body {
 
 .dropdown-menu-user li a {
   display: block;
-  padding: 10px 15px;
-  color: #FFF;
+  padding: 10px 16px;
+  color: var(--text-main);
   text-decoration: none;
   font-size: 14px;
-  transition: .2s;
+  transition: background-color .2s, color .2s;
 }
 
 .dropdown-menu-user li a:hover {
-  background-color: #222;
-  color: #F5C518;
+  background-color: var(--bg-surface-hover);
+  color: var(--accent-gold);
 }
 
-/* Container Principal */
+/* =========================================================
+   3. CONTAINER PRINCIPAL, TÍTULOS E ALERTAS
+========================================================= */
 #main-container {
   flex: 1;
   width: 100%;
+  max-width: 1280px;
   margin: 0 auto;
-  min-height: auto;
-  padding: 40px 20px;
+  padding: 32px 24px;
 }
 
 .section-title {
-  font-size: 24px;
-  border-left: 4px solid #F5C518;
+  font-size: 22px;
+  font-weight: 700;
+  border-left: 4px solid var(--accent-gold);
   padding-left: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .section-description {
-  color: #CCC;
-  font-size: 16px;
-  margin-bottom: 30px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 24px;
 }
 
-/* Auth (Login e Registro Lado a Lado) */
+.msg-container {
+  background-color: var(--bg-body);
+  padding: 12px 24px 0;
+}
+
+.msg {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.msg.error {
+  color: #F8D7DA;
+  background-color: #3B1217;
+  border: 1px solid #842029;
+}
+
+.msg.success {
+  color: #D1E7DD;
+  background-color: #0F2E20;
+  border: 1px solid #198754;
+}
+
+/* =========================================================
+   4. FORMULÁRIOS (AUTH, PERFIL E FILMES)
+========================================================= */
 #auth-row {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-evenly;
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 40px;
@@ -172,146 +232,117 @@ body {
   flex: 1;
   min-width: 300px;
   max-width: 420px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 28px;
 }
 
 #login-container h2,
 #register-container h2 {
   text-align: center;
-  border-bottom: 2px solid #F5C518;
-  width: 220px;
-  margin: 0 auto 25px;
+  border-bottom: 2px solid var(--accent-gold);
+  width: 200px;
+  margin: 0 auto 24px;
   padding-bottom: 10px;
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
 }
 
 .form-group label {
   margin-bottom: 6px;
-  font-weight: bold;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 .form-group .form-control {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 5px;
+  border-radius: 6px;
   border: 1px solid #333;
-  background-color: #FFF;
-  color: #000;
-  font-size: 15px;
+  background-color: #FFFFFF;
+  color: #111111;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-group .form-control:focus {
+  outline: 2px solid var(--accent-gold);
+  border-color: transparent;
 }
 
 .card-btn {
-  background-color: #F5C518;
-  color: #000;
-  border: 2px solid #F5C518;
-  border-radius: 5px;
-  padding: 10px;
+  background-color: var(--accent-gold);
+  color: #000000;
+  border: 2px solid var(--accent-gold);
+  border-radius: 6px;
+  padding: 10px 16px;
   width: 100%;
-  font-weight: bold;
-  font-size: 16px;
+  font-weight: 700;
+  font-size: 15px;
   cursor: pointer;
-  margin-top: 10px;
-  transition: .3s;
+  margin-top: 8px;
+  transition: background-color .2s, color .2s;
 }
 
 .card-btn:hover {
   background-color: transparent;
-  color: #F5C518;
+  color: var(--accent-gold);
 }
 
-/* Footer */
-#footer {
-  background-color: #000;
-  color: #FFF;
-  text-align: center;
-  padding: 18px 20px;
-  border-top: 1px solid #222;
-}
-
-#social-container ul {
-  list-style: none;
-  margin-bottom: 8px;
-}
-
-#social-container li,
-#footer-links-container li {
-  display: inline-block;
-  margin: 0 15px;
-}
-
-#social-container a,
-#footer-links-container a {
-  color: #FFF;
-  text-decoration: none;
-  font-size: 14px;
-  transition: .3s;
-}
-
-#footer-links-container a:hover {
-  color: #F5C518;
-}
-
-#footer p {
-  color: #777;
-  font-size: 13px;
-}
-
-/* Mensagens de Alerta */
-.msg-container {
-  background-color: #000;
-  padding: 15px;
-}
-
-.msg {
-  width: 60%;
-  max-width: 600px;
+.movie-form-wrapper {
+  max-width: 960px;
   margin: 0 auto;
-  padding: 12px;
-  border: 1px solid #000;
-  text-align: center;
-  border-radius: 5px;
-  font-weight: bold;
 }
 
-.msg.error {
-  color: #842029;
-  background-color: #F8D7DA;
-  border-color: #F5C2C7;
+.movie-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+  align-items: stretch;
 }
 
-.msg.success {
-  color: #0F5132;
-  background-color: #D1E7DD;
-  border-color: #BADBCC;
+.movie-form-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-/* Grid do Catálogo (Estilo Streaming) */
+.movie-form-grid textarea.form-control {
+  resize: none;
+  height: 118px;
+}
+
+/* =========================================================
+   5. CATÁLOGO DE FILMES (SIMETRIA ABSOLUTA)
+========================================================= */
 .movies-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 25px;
-  margin-top: 20px;
+  gap: 24px;
+  align-items: stretch;
 }
 
 .movie-card {
-  background-color: #121212;
-  border: 1px solid #222;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform .2s;
+  height: 100%;
+  transition: transform .2s, border-color .2s;
 }
 
 .movie-card:hover {
   transform: translateY(-4px);
-  border-color: #F5C518;
+  border-color: var(--accent-gold);
 }
 
 .card-unavailable {
@@ -320,37 +351,42 @@ body {
 
 .card-img-wrapper {
   position: relative;
+  display: block;
   height: 320px;
-  background-color: #1E1E1E;
+  width: 100%;
+  flex-shrink: 0;
+  background-color: var(--bg-surface-hover);
 }
 
 .card-img-wrapper img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .catalog-badge {
   position: absolute;
   top: 10px;
   right: 10px;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 4px;
-  font-size: 12px;
-  font-weight: bold;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .catalog-badge.available,
 .badge-status.available {
-  background-color: #198754;
-  color: #FFF;
+  background-color: var(--status-green);
+  color: #FFFFFF;
 }
 
 .catalog-badge.unavailable,
 .badge-status.unavailable {
-  background-color: #DC3545;
-  color: #FFF;
+  background-color: var(--status-red);
+  color: #FFFFFF;
 }
 
 .card-body {
@@ -360,44 +396,137 @@ body {
   flex: 1;
 }
 
+.card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
 .movie-category {
   font-size: 12px;
-  color: #F5C518;
-  margin-bottom: 6px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-rating {
+  font-size: 12px;
+  color: var(--accent-gold);
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .movie-title {
-  font-size: 18px;
-  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  min-height: 44px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-title a {
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.movie-title a:hover {
+  color: var(--accent-gold);
 }
 
 .movie-desc {
-  font-size: 14px;
-  color: #BBB;
-  line-height: 1.4;
-  margin-bottom: 15px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer-actions {
+  margin-top: auto;
+}
+
+.card-btn-sm {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 8px 12px;
+  margin-top: 0;
+}
+
+/* =========================================================
+   6. DETALHES DO FILME & RESULTADOS DA BUSCA
+========================================================= */
+.movie-detail-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.search-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.search-detail-row {
+  display: flex;
+  gap: 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 18px;
+  align-items: flex-start;
+}
+
+.search-row-cover {
+  width: 110px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.search-row-info {
   flex: 1;
 }
 
-/* Tabela Meus Filmes (Dashboard) */
+/* =========================================================
+   7. TABELA MEUS FILMES (DASHBOARD)
+========================================================= */
 .movies-table {
   width: 100%;
   border-collapse: collapse;
-  background-color: #121212;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .movies-table th,
 .movies-table td {
-  padding: 14px;
+  padding: 14px 16px;
   text-align: left;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 14px;
 }
 
 .movies-table th {
-  background-color: #1A1A1A;
-  color: #F5C518;
+  background-color: var(--bg-surface-hover);
+  color: var(--accent-gold);
+  font-weight: 700;
 }
 
 .table-cover {
@@ -405,95 +534,99 @@ body {
   height: 68px;
   object-fit: cover;
   border-radius: 4px;
+  display: block;
 }
 
 .badge-status {
   padding: 4px 8px;
   border-radius: 4px;
-  font-size: 12px;
-  font-weight: bold;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .btn-watched {
   padding: 6px 12px;
   border-radius: 4px;
   border: none;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 12px;
   cursor: pointer;
 }
 
 .btn-watched.is-watched {
-  background-color: #0D6EFD;
-  color: #FFF;
+  background-color: var(--status-blue);
+  color: #FFFFFF;
 }
 
 .btn-watched.not-watched {
-  background-color: #333;
-  color: #DDD;
+  background-color: #2C2C2C;
+  color: var(--text-secondary);
 }
 
 .btn-action {
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 13px;
-  font-weight: bold;
+  font-weight: 700;
   text-decoration: none;
   border: none;
   cursor: pointer;
-  margin-right: 5px;
+  margin-right: 6px;
+  display: inline-block;
 }
 
 .btn-action.edit {
-  background-color: #F5C518;
-  color: #000;
+  background-color: var(--accent-gold);
+  color: #000000;
 }
 
 .btn-action.delete {
-  background-color: #DC3545;
-  color: #FFF;
+  background-color: var(--status-red);
+  color: #FFFFFF;
 }
 
-/* Formulário em 2 Colunas (Zero Scroll) */
-.movie-form-wrapper {
-  max-width: 960px;
-  margin: 0 auto;
+/* =========================================================
+  8. RODAPÉ & RESPONSIVIDADE MOBILE
+  ========================================================= */
+#footer {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
 }
 
-.movie-form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px 30px;
-  align-items: start;
+#social-container ul {
+  list-style: none;
+  margin-bottom: 8px;
 }
 
-.movie-form-grid .form-group {
-  margin-bottom: 10px;
+#social-container li {
+  display: inline-block;
+  margin: 0 14px;
 }
 
-.movie-form-grid .form-group.full-width {
-  grid-column: 1 / -1;
+#social-container a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color .2s;
 }
 
-/* Trava o redimensionamento do Textarea e alinha as duas colunas */
-.movie-form-grid textarea.form-control {
-  resize: none;
-  height: 118px;
+#social-container a:hover {
+  color: var(--accent-gold);
 }
 
-.movie-form-col {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
+#footer p {
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
-/* Responsividade Mobile */
 @media (max-width: 768px) {
-
   #main-navbar .container {
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
 
   #search-form {
@@ -501,15 +634,52 @@ body {
     max-width: 100%;
   }
 
-  .movie-form-grid {
+  .navbar-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .movie-form-grid,
+  .movie-detail-grid {
     grid-template-columns: 1fr;
   }
 
-  .movies-table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+  .search-detail-row {
+    flex-direction: column;
   }
-  
-}
 
+  .search-row-cover {
+    width: 100%;
+    height: 240px;
+  }
+
+  .movies-table,
+  .movies-table tbody,
+  .movies-table tr,
+  .movies-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .movies-table thead {
+    display: none;
+  }
+
+  .movies-table tr {
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    background-color: var(--bg-surface);
+  }
+
+  .movies-table td {
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 0;
+  }
+
+  .movies-table td:last-child {
+    border-bottom: none;
+  }
+}

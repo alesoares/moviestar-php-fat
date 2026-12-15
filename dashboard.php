@@ -37,7 +37,7 @@
           <?php foreach($userMovies as $movie): ?>
             <tr>
               <td>
-                <img src="<?= $BASE_URL ?>img/movies/<?= !empty($movie->image) ? $movie->image : 'movie_cover.jpg' ?>" alt="<?= $movie->title ?>" class="table-cover">
+                <img src="<?= $BASE_URL ?>img/movies/<?= !empty($movie->image) ? rawurlencode($movie->image) : 'movie_cover.jpg' ?>" alt="<?= $movie->title ?>" class="table-cover">
               </td>
               <td><strong><?= $movie->title ?></strong></td>
               <td><?= $movie->category ?></td>

@@ -30,6 +30,9 @@ O projeto vai além de um CRUD tradicional ao implementar regras reais de negóc
 ## 📸 Preview da Aplicação
 
 ### Catálogo de Filmes (Vitrine Pública)
+![Login de Usuários](screenshots/login.png)
+
+### Catálogo de Filmes (Vitrine Pública)
 ![Catálogo de Filmes](screenshots/catalogo.png)
 
 ### Painel "Meus Filmes" (Gestão Pessoal e Status)
